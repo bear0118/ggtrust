@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="8가지 업무 상황에 대한 반응으로 나의 일하는 스타일을 진단하는 사내 인재 유형 테스트">
+<title>일잘러 유형 진단서</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='20' fill='none' stroke='%23B23A2E' stroke-width='4'/%3E%3Cpath d='M14 25l7 7 13-15' fill='none' stroke='%23B23A2E' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#F1ECDD;
+    --paper-raised:#FBF8F0;
+    --ink:#20242B;
+    --ink-soft:#5B584C;
+    --ink-faint:#8B8676;
+    --line: rgba(32,36,43,0.16);
+    --line-soft: rgba(32,36,43,0.08);
+    --stamp:#B23A2E;
+    --stamp-dark:#8C2C22;
+    --stamp-soft: rgba(178,58,46,0.10);
+    --focus:#1B2A3A;
+    --shadow: rgba(32,24,10,0.20);
+    --type-arch:#2C4A6E; --type-arch-soft:rgba(44,74,110,0.10);
+    --type-break:#B23A2E; --type-break-soft:rgba(178,58,46,0.10);
+    --type-conn:#2E7D6B; --type-conn-soft:rgba(46,125,107,0.10);
+    --type-insp:#9C6B12; --type-insp-soft:rgba(156,107,18,0.10);
+    --type-inv:#6B4C7A; --type-inv-soft:rgba(107,76,122,0.10);
+    --type-fix:#3F5D4A; --type-fix-soft:rgba(63,93,74,0.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#1C1A16; --paper-raised:#252119;
+      --ink:#EDE7D9; --ink-soft:#BDB6A4; --ink-faint:#847E6C;
+      --line: rgba(237,231,217,0.16); --line-soft: rgba(237,231,217,0.08);
+      --stamp:#E0684F; --stamp-dark:#C1442D; --stamp-soft: rgba(224,104,79,0.14);
+      --shadow: rgba(0,0,0,0.55);
+      --type-arch:#82A8D4; --type-arch-soft:rgba(130,168,212,0.14);
+      --type-break:#E0684F; --type-break-soft:rgba(224,104,79,0.14);
+      --type-conn:#5FC0A6; --type-conn-soft:rgba(95,192,166,0.14);
+      --type-insp:#E3B54D; --type-insp-soft:rgba(227,181,77,0.14);
+      --type-inv:#BB92CC; --type-inv-soft:rgba(187,146,204,0.14);
+      --type-fix:#83B292; --type-fix-soft:rgba(131,178,146,0.14);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#1C1A16; --paper-raised:#252119;
+    --ink:#EDE7D9; --ink-soft:#BDB6A4; --ink-faint:#847E6C;
+    --line: rgba(237,231,217,0.16); --line-soft: rgba(237,231,217,0.08);
+    --stamp:#E0684F; --stamp-dark:#C1442D; --stamp-soft: rgba(224,104,79,0.14);
+    --shadow: rgba(0,0,0,0.55);
+    --type-arch:#82A8D4; --type-arch-soft:rgba(130,168,212,0.14);
+    --type-break:#E0684F; --type-break-soft:rgba(224,104,79,0.14);
+    --type-conn:#5FC0A6; --type-conn-soft:rgba(95,192,166,0.14);
+    --type-insp:#E3B54D; --type-insp-soft:rgba(227,181,77,0.14);
+    --type-inv:#BB92CC; --type-inv-soft:rgba(187,146,204,0.14);
+    --type-fix:#83B292; --type-fix-soft:rgba(131,178,146,0.14);
+  }
+  :root[data-theme="light"]{
+    --paper:#F1ECDD; --paper-raised:#FBF8F0;
+    --ink:#20242B; --ink-soft:#5B584C; --ink-faint:#8B8676;
+    --line: rgba(32,36,43,0.16); --line-soft: rgba(32,36,43,0.08);
+    --stamp:#B23A2E; --stamp-dark:#8C2C22; --stamp-soft: rgba(178,58,46,0.10);
+    --shadow: rgba(32,24,10,0.20);
+    --type-arch:#2C4A6E; --type-arch-soft:rgba(44,74,110,0.10);
+    --type-break:#B23A2E; --type-break-soft:rgba(178,58,46,0.10);
+    --type-conn:#2E7D6B; --type-conn-soft:rgba(46,125,107,0.10);
+    --type-insp:#9C6B12; --type-insp-soft:rgba(156,107,18,0.10);
+    --type-inv:#6B4C7A; --type-inv-soft:rgba(107,76,122,0.10);
+    --type-fix:#3F5D4A; --type-fix-soft:rgba(63,93,74,0.10);
+  }
+
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size: 26px 26px;
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    min-height: 100vh;
+    display:flex;
+    justify-content:center;
+    padding: 28px 16px 60px;
+    line-height:1.6;
+  }
+  h1,h2,h3{
+    font-family: "Nanum Myeongjo", "Noto Serif KR", Batang, serif;
+    text-wrap: balance;
+    font-weight: 800;
+    margin:0;
+  }
+  button{ font-family:inherit; }
+
+  .sheet{ width:100%; max-width: 640px; }
+
+  /* letterhead */
+  .letterhead{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding: 2px 4px 12px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 22px;
+    font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, "Courier New", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+  }
+  .letterhead b{ color: var(--stamp); font-weight:700; }
+
+  .card{
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    box-shadow: 0 18px 40px -18px var(--shadow);
+    padding: 36px 32px;
+    position: relative;
+  }
+  @media (max-width: 480px){
+    .card{ padding: 28px 20px; }
+  }
+
+  .screen{ display:none; }
+  .screen.active{ display:block; animation: rise 0.35s ease both; }
+  @keyframes rise{ from{ opacity:0; transform: translateY(8px);} to{ opacity:1; transform:translateY(0);} }
+
+  /* intro */
+  .kicker{
+    font-family: ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--stamp);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  #intro-screen h1{ font-size: clamp(1.6rem, 5vw, 2.15rem); margin-bottom: 14px; }
+  #intro-screen p.lead{ color: var(--ink-soft); font-size: 1rem; margin-bottom: 24px; max-width: 46ch; }
+
+  .type-preview{
+    display:grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .type-chip{
+    aspect-ratio:1;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: var(--paper);
+  }
+  .type-chip svg{ width: 52%; height: 52%; }
+  @media (max-width: 420px){ .type-preview{ grid-template-columns: repeat(3,1fr); } }
+
+  .btn-primary{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    width:100%;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    border-radius: 4px;
+    padding: 15px 20px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor:pointer;
+    transition: transform 0.12s ease, background 0.12s ease;
+  }
+  .btn-primary:hover{ background: var(--stamp); }
+  .btn-primary:active{ transform: translateY(1px); }
+  .btn-primary:focus-visible{ outline: 2px solid var(--focus); outline-offset:3px; }
+
+  .fine-print{ margin-top:16px; font-size:0.78rem; color:var(--ink-faint); }
+
+  /* question screen */
+  .q-head{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom: 18px;
+  }
+  .back-link{
+    background:none; border:none; cursor:pointer;
+    font-size:0.82rem; color:var(--ink-faint);
+    padding:4px 0;
+  }
+  .back-link:hover{ color: var(--stamp); }
+  .back-link:focus-visible{ outline: 2px solid var(--focus); outline-offset:2px; }
+  .back-link.hidden{ visibility:hidden; }
+
+  .q-progress{ display:flex; gap:6px; }
+  .tick{
+    width:16px; height:16px;
+    border: 1.5px solid var(--line);
+    border-radius: 2px;
+    position:relative;
+  }
+  .tick.done{ background: var(--ink); border-color: var(--ink); }
+  .tick.now{ border-color: var(--stamp); }
+
+  .q-code{
+    font-family: ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+    margin-bottom: 8px;
+  }
+  .q-text{
+    font-size: clamp(1.1rem, 3.4vw, 1.35rem);
+    margin-bottom: 22px;
+    line-height:1.45;
+  }
+
+  .options{ display:flex; flex-direction:column; gap:10px; }
+  .option{
+    display:flex; align-items:center; gap:14px;
+    width:100%;
+    text-align:left;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 14px 16px;
+    font-size: 0.95rem;
+    color: var(--ink);
+    cursor:pointer;
+    transition: border-color 0.12s ease, background 0.12s ease;
+  }
+  .option:hover{ border-color: var(--stamp); background: var(--stamp-soft); }
+  .option:focus-visible{ outline: 2px solid var(--focus); outline-offset:2px; }
+  .option .box{
+    flex: 0 0 18px; width:18px; height:18px;
+    border: 1.5px solid var(--ink-faint);
+    border-radius: 3px;
+    display:flex; align-items:center; justify-content:center;
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+  .option .box svg{ width:11px; height:11px; opacity:0; transition: opacity 0.1s ease; }
+  .option.selected{ border-color: var(--stamp); background: var(--stamp-soft); }
+  .option.selected .box{ background: var(--ink); border-color: var(--ink); }
+  .option.selected .box svg{ opacity:1; }
+
+  /* result screen */
+  .stamp-wrap{ position:relative; margin-bottom: 6px; }
+  .result-stamp{
+    display:inline-block;
+    border: 3px solid var(--type-color, var(--stamp));
+    color: var(--type-color, var(--stamp));
+    border-radius: 999px;
+    padding: 6px 18px;
+    font-family: ui-monospace, monospace;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transform: rotate(-6deg);
+    animation: stampIn 0.55s cubic-bezier(.22,1.4,.4,1) both;
+  }
+  @keyframes stampIn{
+    from{ transform: rotate(-6deg) scale(1.7); opacity:0; }
+    to{ transform: rotate(-6deg) scale(1); opacity:1; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .result-stamp{ animation: none; }
+    .screen.active{ animation: none; }
+  }
+
+  .badge-head{
+    display:flex; align-items:flex-start; gap:16px;
+    margin: 18px 0 10px;
+  }
+  .badge-icon{
+    flex: 0 0 60px; width:60px; height:60px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--type-soft, var(--paper));
+    color: var(--type-color, var(--ink));
+    display:flex; align-items:center; justify-content:center;
+  }
+  .badge-icon svg{ width:60%; height:60%; }
+  .badge-id{
+    font-family: ui-monospace, monospace;
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+  #result-title{ font-size: clamp(1.5rem, 5vw, 1.9rem); color: var(--type-color, var(--ink)); }
+  #result-sub{ font-style: italic; color: var(--ink-soft); font-size:0.92rem; margin-top:4px; }
+
+  #result-desc{ color: var(--ink-soft); margin: 16px 0 20px; font-size:0.95rem; }
+
+  .section-label{
+    font-family: ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .section-label::after{ content:""; flex:1; border-top: 1px solid var(--line); }
+
+  .tag-row{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom: 22px; }
+  .tag{
+    border: 1px solid var(--type-color, var(--line));
+    color: var(--type-color, var(--ink));
+    background: var(--type-soft, transparent);
+    border-radius: 999px;
+    padding: 5px 13px;
+    font-size: 0.82rem;
+    font-weight:600;
+  }
+
+  .callout{
+    border-left: 3px solid var(--stamp);
+    background: var(--stamp-soft);
+    padding: 12px 16px;
+    border-radius: 0 4px 4px 0;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    margin-bottom: 22px;
+  }
+  .callout b{ color: var(--ink); }
+
+  .partner-line{
+    font-size:0.9rem; color: var(--ink-soft);
+    margin-bottom: 24px;
+  }
+  .partner-line b{ color: var(--type-color, var(--ink)); }
+
+  .score-table{ width:100%; border-collapse:collapse; margin-bottom: 26px; }
+  .score-table td{ padding: 5px 0; font-size:0.82rem; vertical-align:middle; }
+  .score-table .s-name{ width: 30%; color: var(--ink-soft); white-space:nowrap; }
+  .score-table .s-bar-cell{ width: 55%; }
+  .score-table .s-num{
+    width: 15%; text-align:right;
+    font-family: ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-faint);
+  }
+  .s-bar-track{ background: var(--line-soft); border-radius: 3px; height:8px; overflow:hidden; }
+  .s-bar-fill{ height:100%; border-radius:3px; transition: width 0.5s ease; }
+
+  .actions{ display:flex; gap:10px; flex-wrap:wrap; }
+  .btn-secondary{
+    flex:1;
+    min-width: 140px;
+    background: transparent;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    border-radius: 4px;
+    padding: 12px 16px;
+    font-size: 0.88rem;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .btn-secondary:hover{ background: var(--ink); color: var(--paper); }
+  .btn-secondary:focus-visible{ outline: 2px solid var(--focus); outline-offset:2px; }
+
+  .toast{
+    position: fixed;
+    left: 50%; bottom: 28px;
+    transform: translate(-50%, 12px);
+    background: var(--ink); color: var(--paper);
+    padding: 10px 18px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    opacity:0;
+    pointer-events:none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 20;
+  }
+  .toast.show{ opacity:1; transform: translate(-50%, 0); }
+
+  footer.disclaimer{
+    max-width:640px; width:100%;
+    text-align:center;
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+    margin-top: 18px;
+  }
+</style>
+</head>
+<body>
+
+<svg style="position:absolute; width:0; height:0; overflow:hidden;" aria-hidden="true">
+  <defs>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="M4 13l5 5 11-12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-arch" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 40 H40 V8"/>
+        <path d="M8 40 L40 8"/>
+        <path d="M18 30 l4 4 M24 24 l4 4 M30 18 l4 4"/>
+      </g>
+    </symbol>
+    <symbol id="icon-break" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 35 L23 20 L9 5"/>
+        <path d="M25 35 L39 20 L25 5"/>
+      </g>
+    </symbol>
+    <symbol id="icon-conn" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+        <path d="M15 15 L23 32 M33 15 L25 32 M16 12 H32"/>
+        <circle cx="12" cy="11" r="5" fill="none"/>
+        <circle cx="36" cy="11" r="5" fill="none"/>
+        <circle cx="24" cy="37" r="5" fill="none"/>
+      </g>
+    </symbol>
+    <symbol id="icon-insp" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+        <circle cx="20" cy="20" r="12"/>
+        <path d="M29 29 L41 41"/>
+      </g>
+    </symbol>
+    <symbol id="icon-inv" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 6 C31 6 36 11.5 36 18 C36 23 33.5 25.5 31.5 28 C30 30 29.5 31.5 29.5 34 H18.5 C18.5 31.5 18 30 16.5 28 C14.5 25.5 12 23 12 18 C12 11.5 17 6 24 6 Z"/>
+        <path d="M19 39 H29 M21 43 H27"/>
+      </g>
+    </symbol>
+    <symbol id="icon-fix" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M24 5 L40 11 V22 C40 33 33 41.5 24 44.5 C15 41.5 8 33 8 22 V11 Z"/>
+        <path d="M16 23 L22 29 L33 16"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="sheet">
+  <div class="letterhead">
+    <span>CONFIDENTIAL · 사내 진단서</span>
+    <span id="doc-no">NO. HR-000000</span>
+  </div>
+
+  <div class="card">
+
+    <!-- 인트로 -->
+    <section id="intro-screen" class="screen active">
+      <div class="kicker">업무 스타일 자가 진단</div>
+      <h1>일잘러 유형 진단서</h1>
+      <p class="lead">8가지 업무 상황에서 당신이 보일 반응을 바탕으로, 팀 안에서 가장 빛나는 당신의 일하는 방식을 진단합니다.</p>
+
+      <div class="type-preview" aria-hidden="true">
+        <div class="type-chip" style="color:var(--type-arch)"><svg><use href="#icon-arch"/></svg></div>
+        <div class="type-chip" style="color:var(--type-break)"><svg><use href="#icon-break"/></svg></div>
+        <div class="type-chip" style="color:var(--type-conn)"><svg><use href="#icon-conn"/></svg></div>
+        <div class="type-chip" style="color:var(--type-insp)"><svg><use href="#icon-insp"/></svg></div>
+        <div class="type-chip" style="color:var(--type-inv)"><svg><use href="#icon-inv"/></svg></div>
+        <div class="type-chip" style="color:var(--type-fix)"><svg><use href="#icon-fix"/></svg></div>
+      </div>
+
+      <button class="btn-primary" id="start-btn">진단 시작하기</button>
+      <p class="fine-print">소요 시간 약 1분 · 답변은 저장되지 않습니다</p>
+    </section>
+
+    <!-- 질문 -->
+    <section id="question-screen" class="screen">
+      <div class="q-head">
+        <button class="back-link" id="back-btn">← 이전 질문</button>
+        <div class="q-progress" id="q-progress"></div>
+      </div>
+      <div class="q-code" id="q-code">Q-01 / 08</div>
+      <h2 class="q-text" id="q-text"></h2>
+      <div class="options" id="options-wrap"></div>
+    </section>
+
+    <!-- 결과 -->
+    <section id="result-screen" class="screen">
+      <div class="stamp-wrap">
+        <span class="result-stamp" id="result-stamp">TYPE</span>
+      </div>
+
+      <div class="badge-head">
+        <div class="badge-icon" id="result-icon-wrap"><svg><use id="result-icon-use" href="#icon-arch"/></svg></div>
+        <div>
+          <div class="badge-id" id="result-id">사원증 No. ARCH-08/08</div>
+          <h2 id="result-title">설계자</h2>
+          <div id="result-sub">The Architect</div>
+        </div>
+      </div>
+
+      <p id="result-desc"></p>
+
+      <div class="section-label">보유역량</div>
+      <div class="tag-row" id="result-tags"></div>
+
+      <div class="section-label">협업 시 주의사항</div>
+      <div class="callout" id="result-watch"></div>
+
+      <div class="section-label">찰떡궁합</div>
+      <p class="partner-line" id="result-partner"></p>
+
+      <div class="section-label">유형별 점수</div>
+      <table class="score-table" id="score-table"></table>
+
+      <div class="actions">
+        <button class="btn-secondary" id="copy-btn">결과 복사하기</button>
+        <button class="btn-secondary" id="retry-btn">다시 진단받기</button>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="disclaimer">본 진단은 재미를 위한 참고용이며 실제 인사평가와 무관합니다.</footer>
+</div>
+
+<div class="toast" id="toast">결과가 복사되었습니다</div>
+
+<script>
+(function(){
+  const TYPES = {
+    arch: {
+      key:'arch', title:'설계자', sub:'The Architect', icon:'icon-arch',
+      color:'var(--type-arch)', soft:'var(--type-arch-soft)',
+      tagline:'그림 없이는 한 발도 안 뗀다',
+      desc:'일을 시작하기 전에 전체 그림부터 그리는 사람입니다. 마일스톤과 리스크를 미리 계산해두기 때문에 프로젝트가 산으로 갈 확률이 낮습니다. 계획이 서면 실행은 오히려 담담하게 해냅니다.',
+      strengths:['일정관리','구조화','우선순위 설계'],
+      watch:'계획이 틀어지면 스트레스가 커지기 쉬우니, <b>"일단 60%만 정하고 시작하는 연습"</b>이 도움이 됩니다.',
+      partner:'돌파자'
+    },
+    brk: {
+      key:'brk', title:'돌파자', sub:'The Sprinter', icon:'icon-break',
+      color:'var(--type-break)', soft:'var(--type-break-soft)',
+      tagline:'고민할 시간에 한 걸음 더',
+      desc:'완벽한 계획보다 빠른 실행으로 답을 찾는 타입입니다. 일단 만들어보고 부딪히며 배우죠. 속도가 곧 경쟁력이라는 걸 몸으로 증명하는 사람입니다.',
+      strengths:['실행력','순발력','추진력'],
+      watch:'속도에 취해 디테일을 놓치기 쉬우니, 마감 전에는 <b>"감별사 찬스"</b>를 꼭 써보세요.',
+      partner:'감별사'
+    },
+    conn: {
+      key:'conn', title:'연결자', sub:'The Connector', icon:'icon-conn',
+      color:'var(--type-conn)', soft:'var(--type-conn-soft)',
+      tagline:'혼자 잘하는 것보다 다 같이 잘하는 것',
+      desc:'사람과 사람 사이를 잇는 데 능숙합니다. 누가 무엇을 잘하는지, 누구에게 물어보면 빠른지 훤히 꿰고 있죠. 팀의 온도를 조절하는 숨은 리더입니다.',
+      strengths:['커뮤니케이션','조율력','신뢰 구축'],
+      watch:'모두를 챙기다 정작 내 몫을 놓칠 수 있으니, <b>"내 이름이 남는 결과물"</b>도 하나쯤 챙겨두세요.',
+      partner:'발명가'
+    },
+    insp: {
+      key:'insp', title:'감별사', sub:'The Inspector', icon:'icon-insp',
+      color:'var(--type-insp)', soft:'var(--type-insp-soft)',
+      tagline:'디테일이 곧 신뢰다',
+      desc:'남들이 그냥 넘기는 지점에서 오류를 잡아냅니다. 문서 한 줄, 숫자 하나까지 허투루 넘기지 않는 꼼꼼함이 팀의 최종 방어선 역할을 합니다.',
+      strengths:['정확성','품질관리','리스크 탐지'],
+      watch:'완벽을 좇다 속도를 잃을 수 있으니, <b>"70점이어도 일단 공유"</b>하는 용기가 필요합니다.',
+      partner:'설계자'
+    },
+    inv: {
+      key:'inv', title:'발명가', sub:'The Inventor', icon:'icon-inv',
+      color:'var(--type-inv)', soft:'var(--type-inv-soft)',
+      tagline:'그거 말고 다른 방법은 없을까',
+      desc:'늘 있던 방식에 물음표를 던지는 사람입니다. 남들이 당연하게 여기는 프로세스에서 새로운 가능성을 찾아내고, 팀에 신선한 자극을 줍니다.',
+      strengths:['창의성','발상 전환','트렌드 감각'],
+      watch:'아이디어가 많아 우선순위를 못 정할 수 있으니, <b>"이번 분기엔 이것만"</b> 정하는 연습이 필요합니다.',
+      partner:'연결자'
+    },
+    fix: {
+      key:'fix', title:'해결사', sub:'The Fixer', icon:'icon-fix',
+      color:'var(--type-fix)', soft:'var(--type-fix-soft)',
+      tagline:'일단 저부터 부르세요',
+      desc:'예상 못 한 사고가 터졌을 때 가장 빛나는 사람입니다. 패닉 대신 우선순위를 매기고, 침착하게 하나씩 해결해 나갑니다. 위기에 강한 팀의 최종 병기입니다.',
+      strengths:['위기대응','침착함','우선순위 판단'],
+      watch:'늘 불을 끄다 보면 예방에는 소홀해지기 쉬우니, <b>"이번엔 재발 방지책까지"</b> 챙겨보세요.',
+      partner:'연결자'
+    }
+  };
+
+  const QUESTIONS = [
+    { text:'새 프로젝트가 떨어졌다. 가장 먼저 하는 일은?', options:[
+      {t:'arch', label:'전체 일정과 마일스톤부터 촘촘하게 짠다'},
+      {t:'brk', label:'일단 초안을 만들어서 빠르게 던져본다'},
+      {t:'conn', label:'관련 부서에 먼저 연락해 의견을 모은다'},
+      {t:'insp', label:'요구사항 문서부터 다시 꼼꼼히 읽는다'},
+      {t:'inv', label:'레퍼런스를 찾아보며 새로운 접근법을 고민한다'},
+      {t:'fix', label:'예상되는 리스크 목록부터 뽑아본다'},
+    ]},
+    { text:'회의 중 의견이 팽팽하게 갈렸다. 나는?', options:[
+      {t:'arch', label:'각 안의 장단점을 표로 정리해 비교한다'},
+      {t:'brk', label:'"일단 해보고 판단하죠"라고 제안한다'},
+      {t:'conn', label:'양쪽 입장을 번갈아 들으며 절충안을 찾는다'},
+      {t:'insp', label:'놓친 전제나 데이터가 없는지 짚는다'},
+      {t:'inv', label:'둘 다 아닌 제3의 아이디어를 던진다'},
+      {t:'fix', label:'지금 결정 못 내리면 생기는 손해부터 계산한다'},
+    ]},
+    { text:'마감 전날, 예상 못 한 오류가 터졌다.', options:[
+      {t:'arch', label:'원인을 계통적으로 추적해 근본 원인을 찾는다'},
+      {t:'brk', label:'일단 우회할 방법부터 빠르게 적용한다'},
+      {t:'conn', label:'팀원들에게 상황을 바로 공유하고 도움을 요청한다'},
+      {t:'insp', label:'비슷한 오류가 더 있는지 전체를 재점검한다'},
+      {t:'inv', label:'기존 방식을 버리고 아예 다른 해법을 시도한다'},
+      {t:'fix', label:'침착하게 우선순위를 매겨 하나씩 처리한다'},
+    ]},
+    { text:'상사가 "이거 어떻게 생각해?"라고 물으면', options:[
+      {t:'arch', label:'데이터와 근거를 곁들여 구조적으로 답한다'},
+      {t:'brk', label:'직감적으로 떠오른 답을 바로 말한다'},
+      {t:'conn', label:'다른 사람들 의견도 궁금해서 되물어본다'},
+      {t:'insp', label:'놓친 부분은 없는지 다시 검토한 뒤 답한다'},
+      {t:'inv', label:'기존과 다른 관점을 제시해본다'},
+      {t:'fix', label:'실현 가능성과 리스크를 함께 짚어준다'},
+    ]},
+    { text:'내 책상(또는 화면)은 대체로', options:[
+      {t:'arch', label:'카테고리별로 정리된 폴더와 캘린더'},
+      {t:'brk', label:'일단 손에 잡히는 대로 처리 중인 창들'},
+      {t:'conn', label:'메신저와 공유 문서가 항상 열려있음'},
+      {t:'insp', label:'체크리스트와 검토 흔적이 빼곡함'},
+      {t:'inv', label:'스크랩한 아이디어와 레퍼런스 이미지'},
+      {t:'fix', label:'"긴급" 태그가 붙은 항목이 상단 고정'},
+    ]},
+    { text:'동료가 도움을 요청했다.', options:[
+      {t:'arch', label:'문제를 구조화해서 같이 계획을 짜준다'},
+      {t:'brk', label:'일단 같이 붙어서 바로 처리해준다'},
+      {t:'conn', label:'관련된 사람들을 서로 연결해준다'},
+      {t:'insp', label:'놓친 부분이 없는지 검토를 도와준다'},
+      {t:'inv', label:'다른 방식은 없는지 같이 고민해준다'},
+      {t:'fix', label:'가장 급한 불부터 꺼주고 나머지는 나중에'},
+    ]},
+    { text:'성과를 인정받을 때 가장 뿌듯한 순간은', options:[
+      {t:'arch', label:'계획대로 정확히 맞아떨어졌을 때'},
+      {t:'brk', label:'남들보다 빠르게 해냈다는 말을 들을 때'},
+      {t:'conn', label:'"덕분에 팀워크가 좋아졌다"는 말을 들을 때'},
+      {t:'insp', label:'"실수 하나 없다"는 평가를 받을 때'},
+      {t:'inv', label:'"이런 생각은 처음 봤다"는 반응을 얻을 때'},
+      {t:'fix', label:'위기 상황을 무사히 넘겼을 때'},
+    ]},
+    { text:'휴가에서 복귀한 첫날, 메일함을 열었다.', options:[
+      {t:'arch', label:'먼저 전체를 훑고 우선순위표부터 만든다'},
+      {t:'brk', label:'급해 보이는 것부터 바로바로 처리한다'},
+      {t:'conn', label:'팀 채널부터 확인해 무슨 일 있었는지 파악한다'},
+      {t:'insp', label:'놓친 게 없는지 하나하나 다 읽는다'},
+      {t:'inv', label:'밀린 메일 중 재밌어 보이는 프로젝트부터 연다'},
+      {t:'fix', label:'사고 친 거 없는지부터 스캔한다'},
+    ]},
+  ];
+
+  const introScreen = document.getElementById('intro-screen');
+  const questionScreen = document.getElementById('question-screen');
+  const resultScreen = document.getElementById('result-screen');
+  const qCode = document.getElementById('q-code');
+  const qText = document.getElementById('q-text');
+  const optionsWrap = document.getElementById('options-wrap');
+  const qProgress = document.getElementById('q-progress');
+  const backBtn = document.getElementById('back-btn');
+  const toast = document.getElementById('toast');
+
+  const answers = new Array(QUESTIONS.length).fill(null);
+  let current = 0;
+
+  // letterhead doc number from today's date
+  (function(){
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth()+1).padStart(2,'0');
+    const day = String(d.getDate()).padStart(2,'0');
+    document.getElementById('doc-no').textContent = `NO. HR-${y}${m}${day}`;
+  })();
+
+  // build progress ticks
+  QUESTIONS.forEach(() => {
+    const t = document.createElement('div');
+    t.className = 'tick';
+    qProgress.appendChild(t);
+  });
+
+  function showScreen(el){
+    [introScreen, questionScreen, resultScreen].forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  function updateTicks(){
+    const ticks = qProgress.children;
+    for(let i=0;i<ticks.length;i++){
+      ticks[i].classList.toggle('done', answers[i] !== null && i !== current);
+      ticks[i].classList.toggle('now', i === current);
+    }
+  }
+
+  function renderQuestion(){
+    const q = QUESTIONS[current];
+    qCode.textContent = `Q-${String(current+1).padStart(2,'0')} / ${String(QUESTIONS.length).padStart(2,'0')}`;
+    qText.textContent = q.text;
+    backBtn.classList.toggle('hidden', current === 0);
+    updateTicks();
+
+    optionsWrap.innerHTML = '';
+    q.options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'option';
+      if(answers[current] === opt.t) btn.classList.add('selected');
+      btn.innerHTML = `<span class="box"><svg><use href="#icon-check"/></svg></span><span>${opt.label}</span>`;
+      btn.addEventListener('click', () => selectOption(opt.t));
+      optionsWrap.appendChild(btn);
+    });
+  }
+
+  function selectOption(type){
+    answers[current] = type;
+    renderQuestion();
+    setTimeout(() => {
+      if(current < QUESTIONS.length - 1){
+        current++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }, 260);
+  }
+
+  backBtn.addEventListener('click', () => {
+    if(current > 0){
+      current--;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById('start-btn').addEventListener('click', () => {
+    current = 0;
+    renderQuestion();
+    showScreen(questionScreen);
+  });
+
+  document.getElementById('retry-btn').addEventListener('click', () => {
+    answers.fill(null);
+    current = 0;
+    showScreen(introScreen);
+  });
+
+  function tally(){
+    const counts = {};
+    Object.keys(TYPES).forEach(k => counts[k] = 0);
+    answers.forEach(a => { if(a) counts[a]++; });
+    return Object.keys(TYPES)
+      .map(k => ({ key:k, count: counts[k] }))
+      .sort((a,b) => b.count - a.count);
+  }
+
+  function showResult(){
+    const ranked = tally();
+    const top = TYPES[ranked[0].key];
+    const topScore = ranked[0].count;
+    const second = ranked[1] && ranked[1].count > 0 ? ranked[1] : null;
+
+    document.documentElement.style.setProperty('--result-color', top.color);
+
+    const stampEl = document.getElementById('result-stamp');
+    stampEl.textContent = `${top.title} · CERTIFIED`;
+    stampEl.style.setProperty('--type-color', top.color);
+    // restart the reveal animation
+    stampEl.style.animation = 'none';
+    void stampEl.offsetWidth;
+    stampEl.style.animation = '';
+
+    document.getElementById('result-icon-use').setAttribute('href', `#${top.icon}`);
+    document.getElementById('result-icon-wrap').style.setProperty('--type-color', top.color);
+    document.getElementById('result-icon-wrap').style.setProperty('--type-soft', top.soft);
+    document.getElementById('result-id').textContent = `사원증 No. ${top.key.toUpperCase()}-${String(topScore).padStart(2,'0')}/08`;
+    document.getElementById('result-title').textContent = top.title;
+    document.getElementById('result-title').style.setProperty('--type-color', top.color);
+    document.getElementById('result-sub').textContent = `${top.sub} · "${top.tagline}"`;
+    document.getElementById('result-desc').textContent = top.desc;
+
+    const tagsWrap = document.getElementById('result-tags');
+    tagsWrap.innerHTML = '';
+    top.strengths.forEach(s => {
+      const span = document.createElement('span');
+      span.className = 'tag';
+      span.style.setProperty('--type-color', top.color);
+      span.style.setProperty('--type-soft', top.soft);
+      span.textContent = s;
+      tagsWrap.appendChild(span);
+    });
+
+    document.getElementById('result-watch').innerHTML = top.watch;
+
+    const partnerType = Object.values(TYPES).find(t => t.title === top.partner);
+    let partnerHtml = `<b style="--type-color:${top.color}">${top.partner}</b>와 만나면 시너지가 배가됩니다.`;
+    if(second){
+      const secType = TYPES[second.key];
+      partnerHtml += ` (2순위 성향: <b style="--type-color:${secType.color}">${secType.title}</b>, ${second.count}/8)`;
+    }
+    document.getElementById('result-partner').innerHTML = partnerHtml;
+
+    const table = document.getElementById('score-table');
+    table.innerHTML = '';
+    ranked.forEach(r => {
+      const t = TYPES[r.key];
+      const tr = document.createElement('tr');
+      const pct = Math.round((r.count / QUESTIONS.length) * 100);
+      tr.innerHTML = `
+        <td class="s-name">${t.title}</td>
+        <td class="s-bar-cell"><div class="s-bar-track"><div class="s-bar-fill" style="width:${pct}%; background:${t.color}"></div></div></td>
+        <td class="s-num">${r.count}/8</td>`;
+      table.appendChild(tr);
+    });
+
+    showScreen(resultScreen);
+  }
+
+  document.getElementById('copy-btn').addEventListener('click', () => {
+    const ranked = tally();
+    const top = TYPES[ranked[0].key];
+    const lines = [
+      `[일잘러 유형 진단 결과]`,
+      `유형: ${top.title} (${top.sub}) — "${top.tagline}"`,
+      `보유역량: ${top.strengths.join(', ')}`,
+      `점수: ${ranked.map(r => `${TYPES[r.key].title} ${r.count}/8`).join(' · ')}`,
+    ];
+    const text = lines.join('\n');
+
+    function showToast(){
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(showToast).catch(() => fallbackCopy(text, showToast));
+    } else {
+      fallbackCopy(text, showToast);
+    }
+  });
+
+  function fallbackCopy(text, cb){
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta);
+    cb();
+  }
+})();
+</script>
+</body>
+</html>
